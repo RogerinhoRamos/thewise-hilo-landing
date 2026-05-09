@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TheWise HiLo | Automação para Mercado Futuro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=+Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #060606;
+      --card: #101010;
+      --card2: #161616;
+      --gold: #f2b705;
+      --gold-soft: #ffd75a;
+      --text: #f4f4f4;
+      --muted: #9a9a9a;
+      --border: rgba(255,255,255,0.08);
+      --green: #1fbf75;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at top left, rgba(242,183,5,0.12), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(242,183,5,0.06), transparent 35%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(12px);
+      background: rgba(6,6,6,0.85);
+      z-index: 100;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(242,183,5,0.2), rgba(242,183,5,0.05));
+      border: 1px solid rgba(242,183,5,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 0 20px rgba(242,183,5,0.15);
+    }
+
+    .logo h1 {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    .logo p {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .hero {
+      padding: 90px 0 70px;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(242,183,5,0.25);
+      background: rgba(242,183,5,0.08);
+      color: var(--gold-soft);
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+
+    .hero h2 {
+      font-size: clamp(42px, 6vw, 76px);
+      line-height: 0.95;
+      font-weight: 900;
+      margin-bottom: 26px;
+    }
+
+    .hero h2 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      color: #d2d2d2;
+      line-height: 1.8;
+      font-size: 18px;
+      max-width: 680px;
+      margin-bottom: 34px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+
+    .btn {
+      padding: 16px 28px;
+      border-radius: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), #ffcf3c);
+      color: #000;
+      box-shadow: 0 10px 30px rgba(242,183,5,0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(242,183,5,0.35);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(242,183,5,0.3);
+      transform: translateY(-3px);
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .stat {
+      padding: 14px 18px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--gold);
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .hero-image {
+      position: relative;
+    }
+
+    .hero-image img {
+      width: 100%;
+      border-radius: 28px;
+      border: 1px solid rgba(242,183,5,0.18);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.55);
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title span {
+      color: var(--gold);
+      font-size: 14px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .section-title h3 {
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, var(--card), var(--card2));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      transition: 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(242,183,5,0.05), transparent 50%);
+      opacity: 0;
+      transition: 0.25s ease;
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(242,183,5,0.25);
+    }
+
+    .card-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: rgba(242,183,5,0.1);
+      border: 1px solid rgba(242,183,5,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: var(--gold);
+    }
+
+    .card h4 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .price-box {
+      background: linear-gradient(180deg, rgba(242,183,5,0.08), rgba(255,255,255,0.03));
+      border: 1px solid rgba(242,183,5,0.2);
+      border-radius: 30px;
+      padding: 50px;
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .price-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(242,183,5,0.15), transparent 55%);
+      pointer-events: none;
+    }
+
+    .price-tag {
+      display: inline-block;
+      padding: 8px 16px;
+      background: rgba(31,191,117,0.15);
+      border: 1px solid rgba(31,191,117,0.25);
+      color: #78ffb9;
+      border-radius: 999px;
+      margin-bottom: 24px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .old-price {
+      color: var(--muted);
+      text-decoration: line-through;
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .new-price {
+      font-size: clamp(54px, 8vw, 84px);
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+
+    .price-box p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    .footer {
+      padding: 60px 0 40px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .footer strong {
+      color: var(--gold);
+    }
+
+    @media (max-width: 980px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding-top: 50px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .price-box {
+        padding: 36px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <div class="logo-icon">🌽</div>
+        <div>
+          <h1>TheWise <span>HiLo</span></h1>
+          <p>TRADING SYSTEM</p>
+        </div>
+      </div>
+
+      <a href="https://loja.infinitepay.io/rogerinhoramos/cxc2751-thewise-hilo" class="btn btn-secondary" target="_blank">
+        🚀 Garantir acesso
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero container">
+
+      <div>
+        <div class="hero-badge">
+          🤖 Automação aplicada ao mercado futuro agrícola
+        </div>
+
+        <h2>
+          OPERE <span>MILHO</span><br>
+          COM ROBÔ
+        </h2>
+
+        <p>
+          Trading sistemático aplicado ao agronegócio.
+          Tecnologia, disciplina operacional e automação inteligente integradas ao MetaTrader 5 conectado à B3.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="https://loja.infinitepay.io/rogerinhoramos/cxc2751-thewise-hilo" target="_blank" class="btn btn-primary">
+            🌽 Garantir meu acesso
+          </a>
+
+          <a href="https://wa.me/5511999056897?text=Olá+Rogerinho!+Quero+conhecer+o+TheWise+HiLo" target="_blank" class="btn btn-secondary">
+            💬 Falar comigo
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <strong>MetaTrader 5</strong>
+            Integração profissional
+          </div>
+
+          <div class="stat">
+            <strong>B3</strong>
+            Mercado futuro agrícola
+          </div>
+
+          <div class="stat">
+            <strong>MQL5</strong>
+            Desenvolvimento próprio
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img src="milho04.png" alt="Painel TheWise HiLo">
+      </div>
+
+    </section>
+
+    <section>
+      <div class="container">
+
+        <div class="section-title">
+          <span>Nosso propósito</span>
+          <h3>Tecnologia + Disciplina + Processo</h3>
+          <p>
+            O objetivo não é substituir estratégia e gestão de risco.
+            O foco é transformar processo operacional em algo mais inteligente, consistente e escalável.
+          </p>
+        </div>
+
+        <div class="grid">
+
+          <div class="card">
+            <div class="card-icon">⚙️</div>
+            <h4>Automação</h4>
+            <p>
+              Execução automatizada conectada ao MetaTrader 5 com foco em disciplina operacional.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🛡️</div>
+            <h4>Gestão de Risco</h4>
+            <p>
+              Monitoramento operacional e proteção com foco em consistência e controle.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">📈</div>
+            <h4>Estratégia</h4>
+            <p>
+              Trading sistemático baseado em filtros, análise técnica e validação contínua.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🌽</div>
+            <h4>Mercado Agro</h4>
+            <p>
+              Solução aplicada ao mercado futuro agrícola com foco em commodities negociadas na B3.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+
+        <div class="section-title">
+          <span>Como funciona</span>
+          <h3>Tecnologia aplicada ao operacional</h3>
+        </div>
+
+        <div class="grid">
+
+          <div class="card">
+            <div class="card-icon">🔍</div>
+            <h4>Análise</h4>
+            <p>
+              O sistema analisa o mercado em tempo real utilizando múltiplos filtros e indicadores.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🧠</div>
+            <h4>Decisão</h4>
+            <p>
+              As estratégias avaliam oportunidades com base em regras objetivas.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🚀</div>
+            <h4>Execução</h4>
+            <p>
+              As ordens são executadas automaticamente no MetaTrader 5 conectado à B3.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">📊</div>
+            <h4>Monitoramento</h4>
+            <p>
+              Acompanhamento contínuo da operação com foco em melhoria constante.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+
+        <div class="price-box">
+
+          <div class="price-tag">
+            🔥 Condição especial de lançamento
+          </div>
+
+          <div class="old-price">
+            De R$399,90
+          </div>
+
+          <div class="new-price">
+            R$369,00
+          </div>
+
+          <p>
+            Acesso promocional por tempo limitado.
+            Trading sistemático com foco em automação, disciplina operacional e mercado futuro agrícola.
+          </p>
+
+          <div class="hero-buttons" style="justify-content:center; margin-bottom:0;">
+            <a href="https://loja.infinitepay.io/rogerinhoramos/cxc2751-thewise-hilo" target="_blank" class="btn btn-primary">
+              🚀 Garantir acesso agora
+            </a>
+
+            <a href="https://wa.me/5511999056897?text=Olá+Rogerinho!+Tenho+interesse+no+TheWise+HiLo" target="_blank" class="btn btn-secondary">
+              💬 Tirar dúvidas
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>
+        <strong>TheWise HiLo</strong> · MetaTrader 5 · B3 · MQL5
+      </p>
+
+      <br>
+
+      <p>
+        ✝️ “Tudo o que fizerem, façam de todo o coração, como para o Senhor.” — Colossenses 3:23
+      </p>
+
+      <br>
+
+      <p>
+        © 2026 — Rogerinho Ramos
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
